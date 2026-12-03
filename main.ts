@@ -2,7 +2,7 @@ import fs from'node:fs';
 let H,tk,i,oc,or,fl,m,
 X=i=>{throw{e:i}},
 K=v=>'nsb'.indexOf((typeof v)[0]),
-N=v=>K(v)!=1?+v:(m=v.trim()).endsWith('%')?+m.slice(0,-1)/100:m&&!isNaN(m)?+m:X(1),
+N=v=>K(v)!=1?+v:(m=v.trim()).at(-1)=='%'?+m.slice(0,-1)/100:m&&!isNaN(m)?+m:X(1),
 T=v=>K(v)==1?v:v==null?'':K(v)==2?v?'TRUE':'FALSE':''+Number(v.toPrecision(15)),
 D=(a,b)=>(a??=0,b??=0,K(a)==1&&K(b)==1&&(a=a.toLowerCase(),b=b.toLowerCase()),K(a)-K(b)||(a<b?-1:a>b?1:0)),
 h=(o,a,b)=>{a=N(a);b=N(b);if(o=='/'&&!b)X(0);if(o=='^'&&!a)return b?b<0?X(0):a**b:X(5);let r=o=='/'?a/b:a**b;return r==r?r:X(5)},
@@ -21,7 +21,7 @@ let v=p();if(v==null)X(4);let l=[];W([i==6?[q[0],q[1],q[0],q[3]]:q],x=>l.push(x)
 if(i==6){let c=N(r()),w=s?s():true;if(q[0]+c-1>q[2])X(2);let k=w?l.findLastIndex(x=>x<=v):l.indexOf(v);return k<0?X(4):V(q[0]+c-1,q[1]+k)}
 let k=(r?N(r()):1)?l.findLastIndex(x=>x<=v):l.indexOf(v);return k<0?X(4):k+1},
 FN="SUM AVERAGE MIN MAX COUNT IF VLOOKUP INDEX MATCH CONCAT LEFT RIGHT LEN DATE YEAR MONTH DAY".split(' ');
-function P(p=0){let[a,d]=U(),o,q;while((o=tk[i])&&(q=" =<> & +- */ ^".indexOf(o[0]))>p){i++;let b=P(q+1)[0];a=o=='&'?`T(${a})+T(${b})`:'+-*'.includes(o)?`N(${a})${o}N(${b})`:o=='/'||o=='^'?`h("${o}",${a},${b})`:`D(${a},${b})${o=='='?'==':o=='<>'?'!=':o}0`;d=0}return[a,d]}
+function P(p=0){let[a,d]=U(),o,q;while((o=tk[i])&&(q=" =<> & +- */ ^".indexOf(o[0]))>p){i++;let[b]=P(q+1);a=o=='&'?`T(${a})+T(${b})`:'+-*'.includes(o)?`N(${a})${o}N(${b})`:o=='/'||o=='^'?`h("${o}",${a},${b})`:`D(${a},${b})${o=='='?'==':o=='<>'?'!=':o}0`;d=0}return[a,d]}
 function U(){let t=tk[i];if(t=='-'||t=='+'){i++;let[a]=U();return[t=='-'?`-N(${a})`:a]}let[a,d]=Q();while(tk[i]=='%'){i++;a=`N(${a})/100`;d=0}return[a,d]}
 function Q(){let t=tk[i++];
 if(t=='('){let a=P();i++;return a}
@@ -36,4 +36,4 @@ else v=u[0]=="'"?u.slice(1):u=='TRUE'?true:u=='FALSE'?false:isNaN(u)?u:+u;
 H.set(r*32+c,{t:ref,c,r,v,f})}
 let out='';for(let x of H.values())if(x.f){let v;try{v=V(x.c,x.r)}catch(e){v=e}out+=x.t+'\t'+(v.e!==undefined?"#DIV/0! #VALUE! #REF! #NAME? #N/A #NUM! #CIRC!".split(' ')[v.e]:K(v)==2?v?'TRUE':'FALSE':K(v)==1?'"'+v+'"':v)+'\n'}return out}
 let{MAKEFUN_INPUT_DIR:a='/input',MAKEFUN_OUTPUT_DIR:b='/output'}=process.env;
-for(let id of fs.readdirSync(a).sort()){fs.mkdirSync(b+'/'+id,{recursive:true});fs.writeFileSync(b+'/'+id+'/values.txt',Z(fs.readFileSync(a+'/'+id+'/workbook.txt','utf8')))}
+for(let id of fs.readdirSync(a)){let d=b+'/'+id;fs.mkdirSync(d,{recursive:true});fs.writeFileSync(d+'/values.txt',Z(fs.readFileSync(a+'/'+id+'/workbook.txt','utf8')))}
