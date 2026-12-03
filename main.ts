@@ -27,7 +27,7 @@ function Q(){let t=tk[i++];
 if(t=='('){let a=P();i++;return a}
 if(t[0]=='"'||/\d/.test(t[0]))return[t];
 if(/\d/.test(t)){let s=t.split(':'),c=s[0].charCodeAt(0)-64,r=+s[0].slice(1),c2=s[1]?s[1].charCodeAt(0)-64:c,r2=s[1]?+s[1].slice(1):r;if(oc>=c&&oc<=c2&&or>=r&&or<=r2)fl=1;return[s[1]?'X(1)':`V(${c},${r})`,`[${[c,r,c2,r2]}]`]}
-if(tk[i]=='('){i++;let a=[];if(tk[i]!=')'){a.push(P());while(tk[i]==','){i++;a.push(P())}}i++;let j=FN.indexOf(t);return j<0?['X(3)']:[`F(${j},[${a.map((x,k)=>(j<5||j==9||j==6&&k==1||j==7&&k==0||j==8&&k==1)&&x[1]?x[1]:`()=>${x[0]}`).join(',')}])`]}
+if(tk[i]=='('){i++;let a=[];while(tk[i]!=')')a.push(P()),i+=tk[i]==',';i++;let j=FN.indexOf(t);return j<0?['X(3)']:[`F(${j},[${a.map((x,k)=>(j<5|j==9|k==1&(j==6|j==8)|j==7&!k)&&x[1]?x[1]:`()=>${x[0]}`).join(',')}])`]}
 return[t=='TRUE']}
 function Z(s){H=new Map;
 for(let[,L,r,u]of s.matchAll(/^([A-Z])(\d+)\t(.*)$/gm)){let ref=L+r,c=L.charCodeAt(0)-64,v,f;r=+r;
